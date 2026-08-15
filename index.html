@@ -3,28 +3,48 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>XOX Game</title>
+  <title>Tic-Tac-Toe Deluxe</title>
   <link rel="stylesheet" href="style.css" />
+  <!-- Canvas Confetti Library -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
 </head>
 <body>
   <div class="game-container">
     <h1>Tic-Tac-Toe</h1>
     
-    <div class="status" id="status">Player X's turn</div>
-
-    <div class="board" id="board">
-      <div class="cell" data-index="0"></div>
-      <div class="cell" data-index="1"></div>
-      <div class="cell" data-index="2"></div>
-      <div class="cell" data-index="3"></div>
-      <div class="cell" data-index="4"></div>
-      <div class="cell" data-index="5"></div>
-      <div class="cell" data-index="6"></div>
-      <div class="cell" data-index="7"></div>
-      <div class="cell" data-index="8"></div>
+    <div class="mode-select">
+      <button id="mode-2p" class="mode-btn active">2 Players</button>
+      <button id="mode-ai" class="mode-btn">vs AI</button>
     </div>
 
-    <button id="reset-btn">Restart Game</button>
+    <!-- Score Board -->
+    <div class="scoreboard">
+      <div class="score-box">X: <span id="score-x">0</span></div>
+      <div class="score-box">Draws: <span id="score-draws">0</span></div>
+      <div class="score-box">O: <span id="score-o">0</span></div>
+    </div>
+
+    <div class="status" id="status">Player X's turn</div>
+
+    <!-- Board Wrapper -->
+    <div class="board-wrapper">
+      <div class="board" id="board">
+        <div class="cell" data-index="0"></div>
+        <div class="cell" data-index="1"></div>
+        <div class="cell" data-index="2"></div>
+        <div class="cell" data-index="3"></div>
+        <div class="cell" data-index="4"></div>
+        <div class="cell" data-index="5"></div>
+        <div class="cell" data-index="6"></div>
+        <div class="cell" data-index="7"></div>
+        <div class="cell" data-index="8"></div>
+      </div>
+      <svg class="winning-line-svg" id="winning-line-svg">
+        <line id="winning-line" x1="0" y1="0" x2="0" y2="0" />
+      </svg>
+    </div>
+
+    <button id="reset-btn" class="action-btn">Restart Game</button>
   </div>
 
   <script src="script.js"></script>
